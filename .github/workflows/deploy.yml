@@ -31,13 +31,13 @@ jobs:
       - run: bun run build
       - name: Prepare the static site
         run: |
-          test -f dist/client/index.html
-          touch dist/client/.nojekyll
-          rm -f dist/client/_headers
+          test -f .output/public/index.html
+          touch .output/public/.nojekyll
+          rm -f .output/public/_headers
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: .output/public
 
   deploy:
     needs: build

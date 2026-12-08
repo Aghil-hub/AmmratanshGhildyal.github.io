@@ -78,3 +78,6 @@ asks for a different standard.
 - Images live in the repo under `src/assets` as optimised WebP and are imported, not uploaded as Lovable CDN assets: CDN asset URLs do not resolve on GitHub Pages.
 - Google Analytics is emitted only in the Pages build (`IS_PAGES_BUILD`), so previews are not counted.
 - Page copy lives in `src/lib/content.ts`; sections in `src/components/site/`.
+- Source transfers to the existing production repository must preserve its history and exclude private Lovable metadata; these transfers do not establish Lovable Git sync.
+- The Pages workflow removes legacy root `assets/` only from its runner checkout before building, because Nitro otherwise scans the old site's unused Sass files.
+- Publish only `.output/public` to Pages and require its prerendered `index.html`; Nitro's server output is never deployed to the static host.
