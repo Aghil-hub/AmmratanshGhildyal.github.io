@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - name: Exclude legacy website assets from the build
+        # Retain the old files in GitHub, but do not let Nitro scan their Sass.
+        run: rm -rf assets
       - run: bun run build
       - name: Prepare the static site
         run: |
