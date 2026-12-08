@@ -12,7 +12,7 @@ The production repository is `Aghil-hub/AmmratanshGhildyal.github.io`, with `mai
 
 `.github/workflows/deploy.yml` installs the locked dependencies with Bun, prerenders the site, and publishes `.output/public`. The workflow sets `PAGES_BASE_PATH=/AmmratanshGhildyal.github.io/`; local development and Lovable previews use `/`. No server, backend, or deployment secrets are required.
 
-Existing legacy files at the repository root are not part of the deployed artifact; the workflow only publishes `.output/public` and removes the old root `assets/` from its temporary checkout before building.
+Existing legacy files at the repository root are not part of the deployed artifact; the workflow only publishes `.output/public` and removes the old root `assets/` and `index.html` from its temporary checkout before building.
 
 ## Editing with Lovable
 

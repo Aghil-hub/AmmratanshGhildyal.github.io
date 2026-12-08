@@ -79,5 +79,5 @@ asks for a different standard.
 - Google Analytics is emitted only in the Pages build (`IS_PAGES_BUILD`), so previews are not counted.
 - Page copy lives in `src/lib/content.ts`; sections in `src/components/site/`.
 - Source transfers to the existing production repository must preserve its history and exclude private Lovable metadata; these transfers do not establish Lovable Git sync.
-- The Pages workflow removes legacy root `assets/` only from its runner checkout before building, because Nitro otherwise scans the old site's unused Sass files.
+- The Pages workflow removes legacy root `assets/` and `index.html` only from its runner checkout before building, because Nitro otherwise scans unused Sass and uses the old homepage as its renderer template.
 - Publish only `.output/public` to Pages and require its prerendered `index.html`; Nitro's server output is never deployed to the static host.
